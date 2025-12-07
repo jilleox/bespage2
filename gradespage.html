@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>GRADES</title>
+    <link rel="stylesheet" href="style.css">
+	 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+    <style>
+        html, body {
+            overflow-x: hidden;
+            margin: 0; 
+            padding: 0; 
+            transition: margin-left 0.3s ease;
+            background: linear-gradient(to right, #1209a3, #adbc00);
+            font-family: Arial, sans-serif;
+			transition: margin-left 0.5s ease;
+        }
+
+       .square {
+            width: calc(100% - 30px);
+            height: 150px;
+           background: linear-gradient(to top, #1209a3, #adbc00);
+            margin: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: Arial, sans-serif;
+            border-radius: 20px;
+            transition: margin-left 0.3s ease, width 0.3s ease;
+			border: solid 5.5px #94999c;
+        }
+		
+        .table {
+            border-collapse: collapse;
+            width: 80%;
+           background: linear-gradient(to left, #1209a3, #adbc00);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+			border: solid 5.5px #94999c;
+        }
+
+		
+		 #check:checked ~ .square {
+            margin-left: 280px;
+            width: calc(100% - 310px);
+        }
+		
+		#check:checked ~ .table {
+		margin-left: 280px;
+		width: calc(100% - 310px); 
+		}
+		
+		.square, .table {
+    transition: all .5s ease;
+}
+
+        th, td {
+            border: 3px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .break, .lunch, .dismissal {
+            background-color: rgba(0, 128, 0, 0.8);
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+	 <input type="checkbox" id="check">
+    <label for="check">
+      <i class="fas fa-bars" id="btn"></i>
+      <i class="fas fa-times" id="cancel"></i>
+    </label>
+
+    <div class="sidebar">
+      <header>Dashboard</header>
+      <ul>
+        <li><a href="index.html"><i class="fas fa-qrcode"></i>Home</a></li>
+        <li><a href="gradespage.html"><i class="fas fa-qrcode"></i>Grades</a></li>
+        <li><a href="schedulepage.html"><i class="fas fa-calendar-alt"></i>Timetable</a></li>
+        <li><a href="aboutuspage.html"><i class="fas fa-question-circle"></i>About</a></li>
+      </ul>
+    </div>
+    <div class="square">
+        <h1>STUDENT GRADES</h1>
+    </div>
+
+    <table class="table">
+        <tr bgcolor="#ceca0d">
+            <th>Student</th>     
+            <th>Science</th>
+            <th>Mathematics</th>
+            <th>English</th>
+            <th>Filipino</th>
+            <th>Computer</th>
+			<th>C.E</th>
+			<th>E.S.P</th>
+			<th>A.P</th>
+        </tr>
+		<tr class="break">
+            <td colspan="10"><b>Girls</b></td>
+        </tr>
+        <tr>
+            <td>Giron, Darilyn</td>
+            <td>94</td>
+            <td>92</td>
+            <td>93</td>
+            <td>91</td>
+            <td>89</td>
+			<td>94</td>
+            <td>90</td>
+            <td>95</td>
+        </tr>
+        <tr>
+            <td>Dela Cruz, Nadiah Elissa</td>
+            <td>94</td>
+            <td>96</td>
+            <td>93</td>
+            <td>94</td>
+            <td>92</td>
+			<td>92</td>
+            <td>91</td>
+            <td>97</td>
+        </tr>
+      
+        </tr>
+        <tr>
+            <td>Geronimo, Gilliana Mariell</td>
+            <td>96</td>
+            <td>90</td>
+            <td>91</td>
+            <td>93</td>
+            <td>89</td>
+			<td>94</td>
+            <td>90</td>
+            <td>91</td>
+        </tr>
+        <tr>
+            <td>Sebastian, Alex</td>
+            <td>93</td>
+            <td>95</td>
+            <td>88</td>
+            <td>89</td>
+            <td>91</td>
+			<td>90</td>
+            <td>90</td>
+            <td>92</td>
+        </tr>
+		<tr class="break">
+            <td colspan="10"><b>Boys</b></td>
+        </tr>
+        <tr>
+            <td>Diamante, John Joseph</td>
+            <td>94</td>
+            <td>93</td>
+            <td>95</td>
+            <td>92</td>
+            <td>97</td>
+			<td>96</td>
+            <td>93</td>
+            <td>90</td>
+        </tr>
+ 
+        </tr>
+        <tr>
+            <td>Yjares, Adam Josh</td>
+            <td>91</td>
+            <td>89</td>
+            <td>88</td>
+            <td>90</td>
+            <td>96</td>
+			<td>94</td>
+            <td>95</td>
+            <td>95</td>
+        </tr>
+        <tr>
+            <td>Cabigao, Renzo Jamier</td>
+            <td>93</td>
+            <td>90</td>
+            <td>90</td>
+            <td>92</td>
+            <td>95</td>
+			<td>94</td>
+            <td>90</td>
+            <td>95</td>
+        </tr>
+    </table>
+</body>
+</html>

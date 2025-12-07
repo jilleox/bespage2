@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>TEACHER DASHBOARD</title>
+    <link rel="stylesheet" href="style.css">
+	 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+
+</head>
+    <style>
+      html, body {
+        overflow-x: hidden;
+        margin: 0; 
+        padding: 0; 
+        transition: margin-left 0.3s ease;
+        background: linear-gradient(to right, #0000FF, #FFD700);
+        font-family: Arial, sans-serif;
+		
+      }
+
+       .square {
+        width: 1490px; 
+        height: 150px;
+        background: linear-gradient(to top, #0000FF, #FFD700);
+        margin: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white; 
+        font-family: 'Poppins', sans-serif;
+    font-weight: 600; /* Bold */
+	border: solid 5.5px #94999c;
+      }
+	  
+	    .square2 {
+        width: 1490px; 
+        height: 150px;
+        background: linear-gradient(to top, #0000FF, #FFD700);
+        margin: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white; 
+       font-family: 'Poppins', sans-serif;
+    font-weight: 600; /* Bold */
+		border: solid 5.5px #94999c;
+      }
+
+		.square {
+		transition: margin-left 0.3s ease, width 0.3s ease;
+		width: calc(100% - 30px); 
+		text-align: center;
+		border-radius: 20px;
+		margin-left: 15px;
+		}
+		
+		.square2 {
+		transition: margin-left 0.3s ease, width 0.3s ease;
+		width: 80%;
+		max-width: 600px;
+		height: 80px;
+		text-align: center;
+		border-radius: 20px;
+		margin-left: 15px;
+		margin: 0 auto; /* Centers it horizontally */
+		display: flex;
+		justify-content: center; /* Centers text inside */
+		align-items: center; /* Centers text vertically */
+		text-align: center; /* Ensures text alignment */
+		}
+
+		#check:checked ~ .square {
+		margin-left: 280px; 
+		width: calc(100% - 310px); 
+		}
+		#check:checked ~ .square2 {
+		margin-left: 280px; 
+		width: calc(100% - 310px); 
+		}
+
+      /* Profile Cards Container */
+     .profile-cards-container {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 40px; 
+       justify-content: center;
+       padding: 20px;
+       margin-left: 0;
+       transition: margin-left 0.3s ease;
+     }
+	 
+
+      .profile-card {
+        width: 200px;
+        height: 300px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        perspective: 1000px;
+        margin: 20px; 
+      }
+ 
+      .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.6s;
+      }
+
+      .profile-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .flip-card-front, .flip-card-back {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 10px;
+      }
+
+      .flip-card-front {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+		border: 5px solid green;
+      }
+
+      .flip-card-front img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin-bottom: 15px;
+		border: 5px solid green;
+      }
+
+      .flip-card-front h3 {
+        font-size: 18px;
+        color: #333;
+      }
+
+      .flip-card-front p {
+        font-size: 14px;
+        color: #777;
+      }
+
+     .flip-card-back {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        transform: rotateY(180deg);
+        padding: 20px;
+        text-align: center;
+		border: 3.5px solid green;
+      }
+
+      .flip-card-back button {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-top: 10px;
+      }
+
+      .flip-card-back button:hover {
+        background-color: #45a049;
+      }
+
+      .profile-card .flip-card-front {
+        background: linear-gradient(to right, #ADD8E6, #FFFFE0); 
+      }
+
+      .profile-card .flip-card-back {
+        background: linear-gradient(to right, #ADD8E6, #FFFFE0); 
+      }
+
+      .profile-card.fourth-profile .flip-card-front,
+      .profile-card.fifth-profile .flip-card-front,
+      .profile-card.eighth-profile .flip-card-front {
+        background: linear-gradient(to right, #FFFFE0, #ADD8E6);
+      }
+
+      .profile-card.fourth-profile .flip-card-back,
+      .profile-card.fifth-profile .flip-card-back,
+      .profile-card.eighth-profile .flip-card-back {
+        background: linear-gradient(to right, #FFFFE0, #ADD8E6);
+      }
+
+      #check:checked ~ .profile-cards-container {
+        margin-left: 250px; 
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <input type="checkbox" id="check">
+    <label for="check">
+      <i class="fas fa-bars" id="btn"></i>
+      <i class="fas fa-times" id="cancel"></i>
+    </label>
+
+    <div class="sidebar">
+      <header>Dashboard</header>
+      <ul>
+        <li><a href="index1.html"><i class="fas fa-qrcode"></i>Home</a></li>
+        <li><a href="gradespage.html"><i class="fas fa-qrcode"></i>Grades</a></li>
+        <li><a href="schedulepage.html"><i class="fas fa-calendar-alt"></i>Timetable</a></li>
+        <li><a href="aboutuspage.html"><i class="fas fa-question-circle"></i>About</a></li>
+      </ul>
+    </div>
+	
+	<div class="square">
+	<pre><h1> Bulacan Ecumenical School
+	8 - Leviticus</h1></pre>
+	</div>
+	
+	 <div class="square2">
+	<pre><h1> Welcome, Sir Leo Ortega!</h1></pre>
+	</div> 
+	
+
+    <!-- Student Profile Cards -->
+    
+	<div class="profile-cards-container">
+      <div class="profile-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="student1.jpg" alt="Student 1">
+            <h3>Darilyn Giron</h3>
+            <p>Student 1</p>
+            <p>Girl 1</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Click to Know More</h3>
+            <button class="read-more" onclick="window.location.href='student1.html'">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="student2.png" alt="Student 2">
+            <h3>Joseph Diamante</h3>
+            <p>Student 2</p>
+            <p>Boy 1</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Click to Know More</h3>
+             <button class="read-more" onclick="window.location.href='student2.html'">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="student3.jpg" alt="Student 3">
+            <h3>Nadiah Dela Cruz</h3>
+            <p>Student 3</p>
+            <p>Girl 2</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Click to Know More</h3>
+            <button class="read-more" onclick="window.location.href='student3.html'">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card fourth-profile">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="student4.jpg" alt="Student 4">
+            <h3>Adam Yjares</h3>
+            <p>Student 4</p>
+            <p>Boy 2</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Click to Know More</h3>
+             <button class="read-more" onclick="window.location.href='student4.html'">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card fifth-profile">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="student5.png" alt="Student 5">
+            <h3>Gilliana Geronimo</h3>
+            <p>Student 5</p>
+            <p>Girl 3</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Click to Know More</h3>
+            <button class="read-more" onclick="window.location.href='student5.html'">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="student6.jpg" alt="Student 6">
+            <h3>Enzo Cabigao</h3>
+            <p>Student 6</p>
+            <p>Boy 3</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Click to Know More</h3>
+            <button class="read-more" onclick="window.location.href='student6.html'">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="student7.png" alt="Student 7">
+            <h3>Alex Sebastian</h3>
+            <p>Student 7</p>
+            <p>Girl 4</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Click to Know More</h3>
+            <button class="read-more" onclick="window.location.href='student7.html'">Read More</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </body>
+</html>

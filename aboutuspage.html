@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+	<link rel="stylesheet" href="style.css">
+	 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #1209a3, #adbc00);
+            text-align: center;
+        }
+		 .square {
+        width: 1490px; 
+        height: 150px;
+    background: linear-gradient(to top, #1209a3, #adbc00);
+        margin: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white; 
+        font-family: 'Poppins', sans-serif;
+    font-weight: 600; /* Bold */
+	border: solid 5.5px #94999c;
+      } 
+	  
+	  .square {
+		transition: margin-left 0.3s ease, width 0.3s ease;
+		width: calc(100% - 30px); 
+		text-align: center;
+		border-radius: 20px;
+		margin-left: 15px;
+		}
+		
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+  .box-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px;
+            transition: margin-left 0.5s ease;
+        }
+
+        /* Individual Boxes */
+        .box {
+            flex: 1;
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+			 background: linear-gradient(to bottom, #1209a3, #adbc00);
+			border: solid 5.5px #94999c;
+        }
+
+        /* Hover Effect */
+        .box:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+        }
+		
+		.box h3 {
+    font-size: 50px; /* Increase heading size */
+    font-weight: bold;
+}
+
+.box p {
+    font-size: 30px; /* Increase text size */
+    font-weight: 500;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px; /* Hidden by default */
+    width: 250px;
+    height: 100%;
+    background: #111;
+    transition: 0.3s;
+	left: -300px;
+    width: 250px;
+    height: 95%;
+    background: #042331;
+	transition: all .5s ease;
+	border: solid 5.5px #4ce2f2;
+	 border-radius: 20px;
+	 margin-top: 10px;
+    z-index: 1000; /* Ensures sidebar is on top */
+}
+
+    </style>
+</head>
+<body>
+	  <input type="checkbox" id="check">
+    <label for="check">
+      <i class="fas fa-bars" id="btn"></i>
+      <i class="fas fa-times" id="cancel"></i>
+    </label>
+	
+	<div class="square">
+	<pre><h1>About Us<h1></pre>
+	</div>
+	
+    <div class="sidebar">
+      <header>Dashboard</header>
+      <ul>
+       <li><a href="index.html"><i class="fas fa-qrcode"></i>Home</a></li>
+        <li><a href="gradespage.html"><i class="fas fa-qrcode"></i>Grades</a></li>
+        <li><a href="schedulepage.html"><i class="fas fa-calendar-alt"></i>Timetable</a></li>
+        <li><a href="aboutuspage.html"><i class="fas fa-question-circle"></i>About</a></li>
+      </ul>
+    </div>
+  
+        <div class="box-container">
+            <div class="box">
+                <h2>Contributions</h2>
+                <p>Each member played an important role in our website creation. We made sure that every member in our group had something to contribute to our page. </p>
+            </div>
+            <div class="box">
+                <h2>About Our Group</h2>
+                <p>Hello, we are the Group # of this Performance Task. We are a team that aspires to create not only a design-filled website, but also an interactive one. We put in our time, effort, and did our best to provide you, Sir Leo Ortega, a website that expresses our imagination through colors and designs.</p>
+            </div>
+            <div class="box">
+                <h2>Ideas</h2>
+                <p>We brainstormed different ideas of websites made by other people to get an inspiration. After some time, we decided to get the idea from Bulacan Ecumenical School's Educational Managememt System. So that is where we got our idea from. </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
